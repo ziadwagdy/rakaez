@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Guardian: Python day</title>
+<meta name="claude:search" content="A teacher's lesson plan for a three-hour coding session for young teenagers. It opens with a JavaScript bug hunt, then teaches Python basics through a room-sensor game with levels, team points and a final boss mission. The page has a clickable session timeline, a live session clock and a team scoreboard, with Arabic phrases for students and short code examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#10201e,#e7f1ef);--mut:light-dark(#4d615e,#9fb5b1);
+--hero:#0b3d38;--heroInk:#eaf7f3;--line:light-dark(#dce7e4,#23403c);--card:light-dark(#f3f8f7,#122624);
+--coral:#ff5a3c;--teal:light-dark(#137a6b,#3fc1ab);--sun:#ffd447;--grey:light-dark(#b7c4c1,#3b524e);--code:#0a2422}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:600;margin:18px 0 6px}
+p{margin:6px 0}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+[lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif}
+.ar{direction:rtl;unicode-bidi:isolate;font-weight:600}
+button{font:600 15px/1 "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer;background:var(--coral);color:#fff}
+button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* hero */
+header{background:var(--hero);color:var(--heroInk);padding:34px 0 30px}
+header .sub{font-size:20px;opacity:.9;margin-top:6px}
+header .lead{font-size:18px;max-width:62ch;margin:14px 0 0}
+.clock{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 14px}
+.now{background:#ffffff14;border-radius:12px;padding:10px 16px;flex:1 1 280px}
+.now b{font-size:20px;display:block;font-family:"Baloo Bhaijaan 2",sans-serif}
+.now small{opacity:.8}
+.bar{display:flex;height:84px;border-radius:14px;overflow:hidden;gap:3px}
+.bar a{display:flex;flex-direction:column;justify-content:flex-end;padding:8px;text-decoration:none;font-size:13px;line-height:1.2;color:#10201e;position:relative;overflow:hidden}
+.bar a span{opacity:.85}
+.bar a.on{outline:4px solid #fff;outline-offset:-4px}
+.k-warm{background:var(--coral)}.k-teach{background:#5fd3bd}.k-break{background:#8aa39e}.k-boss{background:var(--sun)}.k-wrap{background:#c9b6ff}
+.bar a .nm{font-weight:600;white-space:nowrap}
+@media(max-width:760px){.bar a .nm,.bar a span{display:none}.bar{height:46px}}
+.agenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;margin-top:16px;font-size:14px}
+.agenda a{text-decoration:none;display:flex;gap:10px;align-items:baseline;padding:2px 0}
+.agenda i{font-style:normal;font-family:"JetBrains Mono",monospace;opacity:.75;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
+
+/* sections */
+section.blk{padding:38px 0;border-bottom:1px solid var(--line)}
+.blkhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
+.tag{font:600 14px "JetBrains Mono",monospace;padding:4px 10px;border-radius:8px;color:#10201e}
+.goal{font-size:18px;margin:10px 0 0;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:8px}
+ul{margin:4px 0;padding-inline-start:20px}li{margin:4px 0}
+.say{background:var(--card);border-inline-start:5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0}
+.say .ar{display:block;font-size:17px}
+.play{background:var(--card);border-radius:14px;padding:4px 18px 14px}
+.levels{display:grid;gap:8px;margin-top:8px}
+.lv{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lv b{font:600 13px "JetBrains Mono",monospace;background:var(--sun);color:#10201e;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.code{position:relative;margin:10px 0}
+.code pre{background:var(--code);color:#d8f3ec;border-radius:12px;padding:14px 16px;margin:0;font:14px/1.55 "JetBrains Mono",monospace;direction:ltr;text-align:left}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;font-size:13px;background:#ffffff22}
+.code .cap{font-size:13px;color:var(--mut);margin-bottom:4px}
+.warn{border-inline-start:5px solid var(--coral);padding:4px 0 4px 14px;margin:12px 0}
+.warn h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+td code,th code{font-family:"JetBrains Mono",monospace;font-size:14px}
+.note{font-size:14px;color:var(--mut)}
+
+/* score */
+.score{background:var(--hero);color:var(--heroInk);padding:34px 0}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}
+.team{background:#ffffff12;border-radius:14px;padding:14px}
+.team input{width:100%;font:600 18px "Baloo Bhaijaan 2",sans-serif;background:transparent;border:0;border-bottom:2px solid #ffffff44;color:inherit;padding:4px 0;min-height:44px}
+.team .pts{font:800 56px/1 "Baloo Bhaijaan 2",sans-serif;margin:8px 0}
+.team .row{display:flex;flex-wrap:wrap;gap:6px}
+.team .row button{flex:1;padding:0 8px;background:#ffffff22}
+.team .row button.p3{background:var(--sun);color:#10201e}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badges span{border:1px solid #ffffff44;border-radius:999px;padding:6px 12px;font-size:14px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.tips div{background:var(--card);border-radius:12px;padding:12px 14px}
+.tips b{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <h1>Room Guardian learns Python</h1>
+  <div class="sub ar" lang="ar">حارس الغرفة يتعلم بايثون</div>
+  <p class="lead">Open with a 15-minute bug hunt on the JavaScript they missed, then teach Python as a room-sensor game: four levels, two breaks, one boss mission. Code always comes after the game or the question, never first.</p>
+  <div class="clock">
+   <div class="now" id="now"><b>Session not started</b><small>Press Start when class begins. The plan below follows the clock.</small></div>
+   <button id="startBtn">Start session</button>
+   <button class="ghost" id="resetBtn">Reset clock</button>
+  </div>
+  <nav class="bar" aria-label="Session timeline">
+   <a href="#b0" class="k-warm" style="flex:15" data-s="0" data-d="15"><span class="nm">Bug hunt</span><span>15</span></a>
+   <a href="#b1" class="k-warm" style="flex:10" data-s="15" data-d="10"><span class="nm">JS to Py</span><span>10</span></a>
+   <a href="#b2" class="k-teach" style="flex:10" data-s="25" data-d="10"><span class="nm">Setup</span><span>10</span></a>
+   <a href="#b3" class="k-teach" style="flex:25" data-s="35" data-d="25"><span class="nm">L1 Boot up</span><span>25</span></a>
+   <a href="#b4" class="k-teach" style="flex:25" data-s="60" data-d="25"><span class="nm">L2 Judge</span><span>25</span></a>
+   <a href="#b5" class="k-break" style="flex:10" data-s="85" data-d="10"><span class="nm">Break</span><span>10</span></a>
+   <a href="#b6" class="k-teach" style="flex:20" data-s="95" data-d="20"><span class="nm">L3 Sensor</span><span>20</span></a>
+   <a href="#b7" class="k-teach" style="flex:25" data-s="115" data-d="25"><span class="nm">L4 Watch</span><span>25</span></a>
+   <a href="#b8" class="k-break" style="flex:8" data-s="140" data-d="8"><span class="nm">Break</span><span>8</span></a>
+   <a href="#b9" class="k-boss" style="flex:24" data-s="148" data-d="24"><span class="nm">Boss</span><span>24</span></a>
+   <a href="#b10" class="k-wrap" style="flex:8" data-s="172" data-d="8"><span class="nm">Wrap</span><span>8</span></a>
+  </nav>
+  <div class="agenda">
+   <a href="#b0"><span class="dot k-warm"></span><i>0:00</i>Bug hunt (JS fix-it)</a>
+   <a href="#b1"><span class="dot k-warm"></span><i>0:15</i>Same brain, new language</a>
+   <a href="#b2"><span class="dot k-teach"></span><i>0:25</i>Setup and first run</a>
+   <a href="#b3"><span class="dot k-teach"></span><i>0:35</i>Level 1: print, input, variables</a>
+   <a href="#b4"><span class="dot k-teach"></span><i>1:00</i>Level 2: if / elif / else</a>
+   <a href="#b5"><span class="dot k-break"></span><i>1:25</i>Break</a>
+   <a href="#b6"><span class="dot k-teach"></span><i>1:35</i>Level 3: random</a>
+   <a href="#b7"><span class="dot k-teach"></span><i>1:55</i>Level 4: for loops</a>
+   <a href="#b8"><span class="dot k-break"></span><i>2:20</i>Break</a>
+   <a href="#b9"><span class="dot k-boss"></span><i>2:28</i>Boss mission (teams)</a>
+   <a href="#b10"><span class="dot k-wrap"></span><i>2:52</i>Show-off, points, homework</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="blk" style="padding-top:30px">
+ <h2>Before class (5 minutes of prep)</h2>
+ <div class="grid">
+  <div>
+   <h3>Editor: no installs today</h3>
+   <ul>
+    <li>Use an online editor so nobody loses 20 minutes installing: <b>Programiz online Python compiler</b> (programiz.com) or <b>Trinket</b> (trinket.io/python). Both run <code>input()</code> with no account.</li>
+    <li>Run the Level 4 code once before class. If the output shows all at once instead of line by line, drop <code>time.sleep</code> and keep the rest.</li>
+    <li>Some online editors show Arabic text reversed in the output. If yours does, let students write messages in English or Franco; it is not worth the fight today.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Teams and roles</h3>
+   <ul>
+    <li>Make 3 or 4 teams of 2 to 3. Make your two strongest students captains of different teams, each with a teammate who needs more help.</li>
+    <li>Pairs use <b>driver and navigator</b>: one types, one tells them what to type. Swap at every new level. The strong student is not allowed to grab the keyboard.</li>
+    <li>Keep the scoreboard at the bottom of this page on the projector, or copy it to the whiteboard.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b0">
+ <div class="blkhead"><span class="tag k-warm">0:00 · 15 min</span><h2>Bug hunt: the broken Rasd page</h2></div>
+ <p class="goal"><b>Goal:</b> fix the three JavaScript mistakes most of them made in homework 2, without calling anyone out. They are detectives, the page is the crime scene.</p>
+ <div class="grid">
+  <div>
+   <h3>How to run it</h3>
+   <ol>
+    <li>Project the broken page. The temperature is stuck and nothing happens. Ask the room what they think is wrong before showing any code.</li>
+    <li>Say there are exactly <b>3 suspects</b> hidden. First team to name one with the line gets <b>2 points</b>.</li>
+    <li>Open the browser console (F12) together. Show that the red error <code>updateReading is not defined</code> is the page confessing. This is the one skill to leave with: read the console first.</li>
+    <li>Fix it live, one suspect at a time, and reload after each fix so they see the page come alive.</li>
+   </ol>
+   <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">الصفحة فيها 3 أخطاء مخبأة. أول فريق يلاقي خطأ ويقول السطر ياخد نقطتين.</span></div>
+   <div class="say"><span class="note">When they find the console error:</span><span class="ar" lang="ar">الكونسول هو العدسة المكبرة بتاعة المحقق. افتحه دايما قبل ما تسأل.</span></div>
+  </div>
+  <div>
+   <div class="code"><div class="cap">Broken page (index.html)</div><button>Copy</button><pre>&lt;h1&gt;رصد&lt;/h1&gt;
+&lt;p&gt;الحرارة: &lt;span id="temp"&gt;24&lt;/span&gt;&lt;/p&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;
+&lt;!-- suspect 1: no script tag --&gt;</pre></div>
+   <div class="code"><div class="cap">Broken script.js</div><button>Copy</button><pre>let temp = 24;                     // suspect 2: never changes
+setInterval(updateReading, 2000);  // suspect 3: never written</pre></div>
+   <div class="code"><div class="cap">Fixed (add the script tag at the end of the body)</div><button>Copy</button><pre>&lt;script src="script.js"&gt;&lt;/script&gt;
+
+function updateReading() {
+  let temp = Math.floor(Math.random() * 20) + 20;
+  document.getElementById("temp").textContent = temp;
+  if (temp &gt; 35) {
+    document.getElementById("msg").textContent = "تنبيه: الغرفة حارة";
+  }
+}
+setInterval(updateReading, 2000);</pre></div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b1">
+ <div class="blkhead"><span class="tag k-warm">0:15 · 10 min</span><h2>Same brain, new language</h2></div>
+ <p class="goal"><b>Goal:</b> show them they already know most of Python. Same ideas, fewer symbols. This is the bridge from JavaScript, and it repeats the JS points once more.</p>
+ <div class="grid">
+  <div>
+   <h3>Explain it like this</h3>
+   <p>JavaScript and Python are like Egyptian and Syrian Arabic: same thoughts, different accent. Python just throws away the brackets and semicolons and uses spaces (indentation) to show what belongs together.</p>
+   <h3>Game: translator race</h3>
+   <p>Show one JavaScript line from the table, hide the Python column. Teams write the Python on paper or a mini whiteboard. First correct team gets <b>1 point</b>. Do 5 or 6 rounds fast. It is fine if they guess wrong; that is the fun.</p>
+   <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">انتو أصلا عارفين بايثون، بس لسه ما تعرفتوش عليها.</span></div>
+  </div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>JavaScript (you know)</th><th>Python (today)</th></tr></thead>
+    <tbody>
+     <tr><td><code>console.log("hi")</code></td><td><code>print("hi")</code></td></tr>
+     <tr><td><code>let temp = 25;</code></td><td><code>temp = 25</code></td></tr>
+     <tr><td><code>if (temp &gt; 30) { ... }</code></td><td><code>if temp &gt; 30:</code> then indent</td></tr>
+     <tr><td><code>else if</code></td><td><code>elif</code></td></tr>
+     <tr><td><code>Math.floor(Math.random()*20)+20</code></td><td><code>random.randint(20, 39)</code></td></tr>
+     <tr><td><code>for (let i=0; i&lt;5; i++)</code></td><td><code>for i in range(5):</code></td></tr>
+     <tr><td><code>// comment</code></td><td><code># comment</code></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b2">
+ <div class="blkhead"><span class="tag k-teach">0:25 · 10 min</span><h2>Setup and the first run</h2></div>
+ <p class="goal"><b>Goal:</b> every pair has the editor open and has made the computer say something. Nothing else.</p>
+ <div class="grid">
+  <div>
+   <ul>
+    <li>Everyone opens the editor link you share. Erase the sample code.</li>
+    <li>Each pair types one line and presses Run. Ask them to make the guardian say something funny. Read the best two aloud.</li>
+    <li>Then break it on purpose: remove one quote mark. Everyone sees the red error. Say errors are normal and the error message tells you the line.</li>
+   </ul>
+  </div>
+  <div class="code"><div class="cap">First line</div><button>Copy</button><pre>print("Room Guardian is online")</pre></div>
+ </div>
+</section>
+
+<section class="blk" id="b3">
+ <div class="blkhead"><span class="tag k-teach">0:35 · 25 min</span><h2>Level 1: the guardian boots up</h2><span class="ar" lang="ar">print · input · المتغيرات</span></div>
+ <p class="goal"><b>Goal:</b> print, input and variables. The guardian asks for your name and room and greets you.</p>
+ <div class="grid">
+  <div>
+   <h3>Explain with a body game (5 min): human variables</h3>
+   <p>Give two students a sheet of paper each with a label: <code>name</code> and <code>temp</code>. Write a value on each. Then say <code>temp = 40</code>: the student crosses out the old number and writes 40. A variable is a box with a label; it holds one thing, and the new value replaces the old one.</p>
+   <p><code>input()</code> is the guardian asking a question and waiting. Whatever you type goes into the box on the left of <code>=</code>.</p>
+   <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">المتغير علبة عليها اسم. لما نحط فيها حاجة جديدة، القديمة بتتمسح.</span></div>
+   <h3>Live demo</h3>
+   <div class="code"><button>Copy</button><pre>name = input("What is your name? ")
+room = input("Which room do I guard? ")
+print("Welcome", name)
+print("Room Guardian is watching:", room)</pre></div>
+  </div>
+  <div class="play">
+   <h3>Challenge levels</h3>
+   <div class="levels">
+    <div class="lv"><b>L1 · 1 pt</b><span>Run the demo with your own name and room.</span></div>
+    <div class="lv"><b>L2 · 2 pts</b><span>Also ask for a secret password and print "Access granted, NAME".</span></div>
+    <div class="lv"><b>L3 · 3 pts</b><span>Print a welcome banner made of stars or lines around the message, like a game start screen.</span></div>
+   </div>
+   <div class="warn"><h3>Watch for</h3><ul><li>Missing quotes or closing bracket.</li><li>Writing <code>Print</code> with a capital P. Python cares about capitals, like JavaScript did with <code>getElementById</code>.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b4">
+ <div class="blkhead"><span class="tag k-teach">1:00 · 25 min</span><h2>Level 2: the thermostat judge</h2><span class="ar" lang="ar">if · elif · else</span></div>
+ <p class="goal"><b>Goal:</b> decisions. Type a temperature, the guardian judges it. This is the same alert from their JavaScript homework.</p>
+ <div class="grid">
+  <div>
+   <h3>Explain with a body game (5 min): be the if</h3>
+   <p>Everyone stands. You call out a temperature. Rules: above 35 stays standing and shouts <span class="ar" lang="ar">خطر</span>, between 29 and 35 sits down, 28 or less raises a hand. Call 38, 20, 31, 35. The tricky ones (35, 28) start the argument about <code>&gt;</code> versus <code>&gt;=</code>, which is exactly the lesson.</p>
+   <p>Then show it: the colon means "then", and the indented lines are what happens. Indentation is Python's curly brackets.</p>
+   <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">النقطتين معناها "يبقى"، والمسافة اللي قبل السطر معناها "السطر ده تبع الشرط".</span></div>
+   <h3>Live demo, with a planned mistake</h3>
+   <p>First write it without <code>int()</code>. Run it. It crashes. Ask: why? <code>input()</code> always gives text, and you can't compare text with a number. <code>int()</code> turns the text into a number.</p>
+   <div class="code"><button>Copy</button><pre>temp = int(input("Temperature now? "))
+if temp &gt; 35:
+    print("DANGER! Turn on the fan")
+elif temp &gt; 28:
+    print("Getting warm")
+else:
+    print("All good")</pre></div>
+  </div>
+  <div class="play">
+   <h3>Challenge levels</h3>
+   <div class="levels">
+    <div class="lv"><b>L1 · 1 pt</b><span>Run it and test 3 temperatures that hit each branch.</span></div>
+    <div class="lv"><b>L2 · 2 pts</b><span>Add a "freezing" message for anything below 10.</span></div>
+    <div class="lv"><b>L3 · 3 pts</b><span>Also ask for humidity. If temperature is above 30 and humidity is above 70, print "Open the window". Uses <code>and</code>.</span></div>
+   </div>
+   <div class="play" style="padding:0;margin-top:12px">
+    <h3>Mini game: stump the judge (1 pt)</h3>
+    <p>Teams swap laptops and try to type a number that makes the other team's program say something wrong, or crash it (try typing a word). Whoever finds a bug gets a point; the owners fix it.</p>
+   </div>
+   <div class="warn"><h3>Watch for</h3><ul><li>Forgetting the colon.</li><li>Wrong or mixed indentation. Tell them: always 4 spaces, the editor helps.</li><li><code>=</code> versus <code>==</code> when they try to check equality.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b5">
+ <div class="blkhead"><span class="tag k-break">1:25 · 10 min</span><h2>Break</h2></div>
+ <p class="goal">Screens down. While they rest, update the scoreboard and check which pairs are behind so you can sit with them in Level 3.</p>
+</section>
+
+<section class="blk" id="b6">
+ <div class="blkhead"><span class="tag k-teach">1:35 · 20 min</span><h2>Level 3: the sensor wakes up</h2><span class="ar" lang="ar">random</span></div>
+ <p class="goal"><b>Goal:</b> make fake sensor readings with <code>random.randint</code>, just like <code>Math.random</code> in the Rasd page. This is the Python version of the bug they fixed this morning.</p>
+ <div class="grid">
+  <div>
+   <h3>Explain it like this</h3>
+   <p>We don't have the real DHT22 sensor connected yet, so we build a pretend one. A library is a toolbox; <code>import random</code> brings the dice box into the room. <code>random.randint(18, 40)</code> rolls a die with numbers from 18 to 40, both included. Compare it with the long JavaScript line from the table: Python is shorter.</p>
+   <h3>Game: predict before you run (1 pt)</h3>
+   <p>Before each run, every team writes the temperature they think will come out. Closest guess wins. After two rounds they understand that it is truly random and also see the range.</p>
+   <div class="code"><button>Copy</button><pre>import random
+
+temp = random.randint(18, 40)
+hum = random.randint(30, 80)
+print("Temperature:", temp, " Humidity:", hum)</pre></div>
+  </div>
+  <div class="play">
+   <h3>Challenge levels</h3>
+   <div class="levels">
+    <div class="lv"><b>L1 · 1 pt</b><span>Run it 5 times and see the numbers change.</span></div>
+    <div class="lv"><b>L2 · 2 pts</b><span>Paste the thermostat judge from Level 2 under it, so the random reading is judged automatically.</span></div>
+    <div class="lv"><b>L3 · 3 pts</b><span>Use <code>random.choice(["Kitchen", "Lab", "Bedroom"])</code> to pick which room the reading came from.</span></div>
+   </div>
+   <div class="warn"><h3>Watch for</h3><ul><li>Forgetting <code>import random</code> at the top: <code>NameError</code>. Same kind of error as "updateReading is not defined" this morning. Point that out.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b7">
+ <div class="blkhead"><span class="tag k-teach">1:55 · 25 min</span><h2>Level 4: the guardian watches all night</h2><span class="ar" lang="ar">for loops</span></div>
+ <p class="goal"><b>Goal:</b> repeat with a <code>for</code> loop. The guardian takes 10 readings, one each second, and raises an alarm when it is hot. This is what <code>setInterval</code> did on their page.</p>
+ <div class="grid">
+  <div>
+   <h3>Explain with a body game (5 min): the human loop</h3>
+   <p>One student is the sensor and rolls a die (or pulls a number card) 10 times. The class counts out loud each round, <span class="ar" lang="ar">قراءة 1، قراءة 2</span>, and everyone shouts <span class="ar" lang="ar">تنبيه</span> when the number is 5 or 6. After 10 rounds, stop. That is a loop: the same steps, a fixed number of times, with a counter.</p>
+   <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">بدل ما نكتب نفس السطر 10 مرات، بنقول للكمبيوتر: كرر 10 مرات.</span></div>
+   <div class="code"><button>Copy</button><pre>import random, time
+
+for i in range(10):
+    temp = random.randint(18, 40)
+    print("Reading", i + 1, ":", temp)
+    if temp &gt; 35:
+        print("   ALARM! Too hot")
+    time.sleep(1)</pre></div>
+   <p class="note"><code>range(10)</code> counts 0 to 9, which is why we print <code>i + 1</code>. Expect the question.</p>
+  </div>
+  <div class="play">
+   <h3>Challenge levels</h3>
+   <div class="levels">
+    <div class="lv"><b>L1 · 1 pt</b><span>Run it. Change it to 20 readings.</span></div>
+    <div class="lv"><b>L2 · 2 pts</b><span>Count the alarms: <code>alarms = 0</code> before the loop, <code>alarms = alarms + 1</code> inside the if, print the total at the end.</span></div>
+    <div class="lv"><b>L3 · 3 pts</b><span>Also find the highest reading of the night and print it at the end.</span></div>
+   </div>
+   <div class="warn"><h3>Watch for</h3><ul><li>Putting <code>alarms = 0</code> inside the loop, so it resets every time. Great teaching moment: ask them why the count is always 0 or 1.</li><li>The final print indented inside the loop, so it prints 10 times.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="blk" id="b8">
+ <div class="blkhead"><span class="tag k-break">2:20 · 8 min</span><h2>Break</h2></div>
+ <p class="goal">Announce the boss mission before they leave the screens so they come back curious. Let each team pick their mission during the break.</p>
+</section>
+
+<section class="blk" id="b9">
+ <div class="blkhead"><span class="tag k-boss">2:28 · 24 min</span><h2>Boss mission: teams choose one</h2></div>
+ <p class="goal"><b>Goal:</b> put everything together. Each team picks Mission A or B. Captains help but the weaker teammate drives.</p>
+ <div class="grid">
+  <div class="play">
+   <h3>Mission A: Guardian Monitor v1 (up to 6 pts)</h3>
+   <p>Build a program that:</p>
+   <ul>
+    <li>asks for the room name (+1)</li>
+    <li>takes 10 random readings in a loop, one per second (+1)</li>
+    <li>prints an alarm for hot readings and counts them (+2)</li>
+    <li>at the end prints the highest reading and a final verdict: "Safe night" if 2 alarms or fewer, otherwise "Check the room" (+2)</li>
+   </ul>
+   <p class="note">Everything here was taught today. This is the mission for teams that want a sure win.</p>
+  </div>
+  <div class="play">
+   <h3>Mission B: Code breaker (up to 6 pts)</h3>
+   <p>The room has a secret door code from 1 to 50. The player guesses; the guardian says bigger or smaller. Fewer tries, more glory. It needs one new word, <code>while</code>: "keep going until". Show it in 2 minutes, then give them this with blanks.</p>
+   <div class="code"><button>Copy</button><pre>import random
+
+code = random.randint(1, 50)
+guess = 0
+tries = 0
+
+while guess != code:
+    guess = int(input("Guess the code: "))
+    tries = tries + 1
+    if guess &lt; code:
+        print("Bigger")
+    elif ____:
+        print("Smaller")
+
+print("Door opened in", ____, "tries")</pre></div>
+   <p class="note">Points: +3 when it works, +1 for a message when tries go over 7 ("Intruder alert"), +2 if they finish and then challenge another team to crack their code live.</p>
+  </div>
+ </div>
+ <div class="say" style="margin-top:16px"><span class="note">Say at the start:</span><span class="ar" lang="ar">عندكم 20 دقيقة. الفريق اللي يخلص يعرض الشغل قدام الكل، والكيبورد مع اللي لسه بيتعلم.</span></div>
+</section>
+
+<section class="blk" id="b10">
+ <div class="blkhead"><span class="tag k-wrap">2:52 · 8 min</span><h2>Show-off, points and what's next</h2></div>
+ <div class="grid">
+  <div>
+   <ul>
+    <li><b>One minute per team</b>: they run their boss program on the projector. The person who drove explains one line. Clapping is mandatory.</li>
+    <li>Read the final scores and give out the badges below.</li>
+    <li><b>The hook for next time:</b> today the readings appear in a black box. Next session Python sends them to the Rasd web page with Flask, so the page they built shows Python's numbers. That is also where the JavaScript comes back.</li>
+   </ul>
+   <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">المرة الجاية، بايثون هيبعت القراءات لصفحة رصد اللي عملتوها، وهنشوفها بتتغير لوحدها.</span></div>
+  </div>
+  <div class="play">
+   <h3>Optional homework: the guardian's report</h3>
+   <p>A program that takes 5 random readings, prints each one, then prints the average and the highest. Bonus: ask the user for the room name and put it in the report.</p>
+   <p class="note">The average is new: add each reading to <code>total</code> inside the loop, then divide by 5 after it. Give that as a hint only to those who ask.</p>
+  </div>
+ </div>
+</section>
+
+<section class="blk">
+ <h2>If you fall behind, or finish early</h2>
+ <div class="grid">
+  <div>
+   <h3>Behind schedule</h3>
+   <ul>
+    <li>Merge Level 3 into Level 4: introduce <code>random</code> inside the loop demo. Saves about 15 minutes.</li>
+    <li>Boss: offer only Mission A.</li>
+    <li>Skip L3 challenges; L1 and L2 carry the ideas.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Ahead of schedule</h3>
+   <ul>
+    <li>Fast pairs: make the guardian print a bar for each reading, <code>print("#" * temp)</code>, a text chart.</li>
+    <li>Turn Mission B into two-player: one types the code with <code>int(input())</code>, the other guesses.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="blk">
+ <h2>What keeps them awake</h2>
+ <div class="tips">
+  <div><b>Game first, code last</b>Every level opens with a body game or a question. They meet the idea before they meet the syntax.</div>
+  <div><b>Predict, then run</b>Before you press Run, ask what will come out. Being wrong is the part they remember.</div>
+  <div><b>You make mistakes on purpose</b>Leave out a colon or <code>int()</code>. The first student to catch it gets a point. They watch the screen closely.</div>
+  <div><b>Levels, not exercises</b>L1, L2, L3 lets fast kids keep going and slow kids still win something.</div>
+  <div><b>Driver swaps</b>New level, new driver. Strong students explain instead of type.</div>
+  <div><b>Never read code line by line</b>Run it first, then ask which line did what.</div>
+ </div>
+</section>
+
+</div>
+</main>
+
+<section class="score" id="score">
+ <div class="wrap">
+  <h2>Team scoreboard</h2>
+  <p>Tap a name to rename a team. Scores stay on this device if the page reloads.</p>
+  <div class="teams" id="teams"></div>
+  <div style="margin-top:14px"><button class="ghost" id="clearScores">Reset scores</button></div>
+  <div class="badges">
+   <span>Bug Hunter: first suspect found</span><span>Translator: most translator race wins</span><span>Guardian: best Mission A</span><span>Code Breaker: fewest tries in Mission B</span><span>Best Navigator: helped the most</span>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Plan for Saturday 26 December 2026, Rakaez Room Guardian course, ages 12 to 15. Times assume a 3-hour session starting at 0:00.</div></footer>
+
+<script>
+{
+const KEY='rg-python-day';
+let st={teams:[{n:'Team 1',s:0},{n:'Team 2',s:0},{n:'Team 3',s:0},{n:'Team 4',s:0}],start:null};
+const hot=window.claude?.hot;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const segs=[...document.querySelectorAll('.bar a')];
+const names=['Bug hunt','Same brain, new language','Setup and first run','Level 1: boot up','Level 2: thermostat judge','Break','Level 3: the sensor','Level 4: the night watch','Break','Boss mission','Show-off and points'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function drawTeams(){
+ document.getElementById('teams').innerHTML=st.teams.map((t,i)=>`<div class="team"><input id="tn${i}" aria-label="Team ${i+1} name" value="${esc(t.n)}"><div class="pts" id="tp${i}">${t.s}</div><div class="row"><button data-i="${i}" data-v="-1">-1</button><button data-i="${i}" data-v="1">+1</button><button data-i="${i}" data-v="2">+2</button><button class="p3" data-i="${i}" data-v="3">+3</button></div></div>`).join('');
+}
+function tick(){
+ const box=document.getElementById('now');
+ segs.forEach(a=>a.classList.remove('on'));
+ if(!st.start){box.innerHTML='<b>Session not started</b><small>Press Start when class begins. The plan below follows the clock.</small>';return}
+ const m=(Date.now()-st.start)/60000;
+ if(m>=180){box.innerHTML='<b>Session time is up</b><small>Three hours have passed since you pressed Start.</small>';return}
+ const i=segs.findIndex(a=>m>=+a.dataset.s&&m<+a.dataset.s+ +a.dataset.d);
+ if(i<0)return;
+ segs[i].classList.add('on');
+ const left=Math.ceil(+segs[i].dataset.s+ +segs[i].dataset.d-m);
+ const nxt=names[i+1]?`Next: ${names[i+1]}`:'Last block';
+ box.innerHTML=`<b>Now: ${names[i]}</b><small>${left} min left in this block · ${nxt} · ${Math.floor(m)} of 180 min</small>`;
+}
+function boot(d){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const src=(d&&d.teams)?d:saved;
+ if(src&&Array.isArray(src.teams))st={teams:src.teams.map(t=>({n:String(t.n||''),s:+t.s||0})),start:src.start?+src.start:null};
+ drawTeams();tick();setInterval(tick,15000);
+}
+hot?.snapshot(()=>st);
+document.getElementById('teams').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-i]');if(!b)return;
+ const i=+b.dataset.i;st.teams[i].s+= +b.dataset.v;
+ document.getElementById('tp'+i).textContent=st.teams[i].s;save();
+});
+document.getElementById('teams').addEventListener('input',e=>{
+ const m=e.target.id.match(/^tn(\d)$/);if(!m)return;st.teams[+m[1]].n=e.target.value;save();
+});
+document.getElementById('clearScores').addEventListener('click',()=>{st.teams.forEach(t=>t.s=0);drawTeams();save()});
+document.getElementById('startBtn').addEventListener('click',()=>{st.start=Date.now();save();tick()});
+document.getElementById('resetBtn').addEventListener('click',()=>{st.start=null;save();tick()});
+document.querySelectorAll('.code button').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+ setTimeout(()=>b.textContent='Copy',1500);
+}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

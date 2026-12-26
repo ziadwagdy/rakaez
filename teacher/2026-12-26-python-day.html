@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Room Guardian: Python day</title>
+<title>رصد: Python day</title>
 <meta name="claude:search" content="A teacher's lesson plan for a three-hour coding session for young teenagers. It opens with a JavaScript bug hunt, then teaches Python basics through a room-sensor game with levels, team points and a final boss mission. The page has a clickable session timeline, a live session clock and a team scoreboard, with Arabic phrases for students and short code examples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -96,8 +96,8 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
 
 <header>
  <div class="wrap">
-  <h1>Room Guardian learns Python</h1>
-  <div class="sub ar" lang="ar">حارس الغرفة يتعلم بايثون</div>
+  <h1>رصد learns Python</h1>
+  <div class="sub ar" lang="ar">رصد يتعلم بايثون</div>
   <p class="lead">Open with a 15-minute bug hunt on the JavaScript they missed, then teach Python as a room-sensor game: four levels, two breaks, one boss mission. Code always comes after the game or the question, never first.</p>
   <div class="clock">
    <div class="now" id="now"><b>Session not started</b><small>Press Start when class begins. The plan below follows the clock.</small></div>
@@ -229,28 +229,28 @@ setInterval(updateReading, 2000);</pre></div>
   <div>
    <ul>
     <li>Everyone opens the editor link you share. Erase the sample code.</li>
-    <li>Each pair types one line and presses Run. Ask them to make the guardian say something funny. Read the best two aloud.</li>
+    <li>Each pair types one line and presses Run. Ask them to make رصد say something funny. Read the best two aloud.</li>
     <li>Then break it on purpose: remove one quote mark. Everyone sees the red error. Say errors are normal and the error message tells you the line.</li>
    </ul>
   </div>
-  <div class="code"><div class="cap">First line</div><button>Copy</button><pre>print("Room Guardian is online")</pre></div>
+  <div class="code"><div class="cap">First line</div><button>Copy</button><pre>print("Rasd is online")</pre></div>
  </div>
 </section>
 
 <section class="blk" id="b3">
- <div class="blkhead"><span class="tag k-teach">0:35 · 25 min</span><h2>Level 1: the guardian boots up</h2><span class="ar" lang="ar">print · input · المتغيرات</span></div>
- <p class="goal"><b>Goal:</b> print, input and variables. The guardian asks for your name and room and greets you.</p>
+ <div class="blkhead"><span class="tag k-teach">0:35 · 25 min</span><h2>Level 1: رصد boots up</h2><span class="ar" lang="ar">print · input · المتغيرات</span></div>
+ <p class="goal"><b>Goal:</b> print, input and variables. رصد asks for your name and room and greets you.</p>
  <div class="grid">
   <div>
    <h3>Explain with a body game (5 min): human variables</h3>
    <p>Give two students a sheet of paper each with a label: <code>name</code> and <code>temp</code>. Write a value on each. Then say <code>temp = 40</code>: the student crosses out the old number and writes 40. A variable is a box with a label; it holds one thing, and the new value replaces the old one.</p>
-   <p><code>input()</code> is the guardian asking a question and waiting. Whatever you type goes into the box on the left of <code>=</code>.</p>
+   <p><code>input()</code> is رصد asking a question and waiting. Whatever you type goes into the box on the left of <code>=</code>.</p>
    <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">المتغير علبة عليها اسم. لما نحط فيها حاجة جديدة، القديمة بتتمسح.</span></div>
    <h3>Live demo</h3>
    <div class="code"><button>Copy</button><pre>name = input("What is your name? ")
 room = input("Which room do I guard? ")
 print("Welcome", name)
-print("Room Guardian is watching:", room)</pre></div>
+print("Rasd is watching:", room)</pre></div>
   </div>
   <div class="play">
    <h3>Challenge levels</h3>
@@ -266,7 +266,7 @@ print("Room Guardian is watching:", room)</pre></div>
 
 <section class="blk" id="b4">
  <div class="blkhead"><span class="tag k-teach">1:00 · 25 min</span><h2>Level 2: the thermostat judge</h2><span class="ar" lang="ar">if · elif · else</span></div>
- <p class="goal"><b>Goal:</b> decisions. Type a temperature, the guardian judges it. This is the same alert from their JavaScript homework.</p>
+ <p class="goal"><b>Goal:</b> decisions. Type a temperature, رصد judges it. This is the same alert from their JavaScript homework.</p>
  <div class="grid">
   <div>
    <h3>Explain with a body game (5 min): be the if</h3>
@@ -332,8 +332,8 @@ print("Temperature:", temp, " Humidity:", hum)</pre></div>
 </section>
 
 <section class="blk" id="b7">
- <div class="blkhead"><span class="tag k-teach">1:55 · 25 min</span><h2>Level 4: the guardian watches all night</h2><span class="ar" lang="ar">for loops</span></div>
- <p class="goal"><b>Goal:</b> repeat with a <code>for</code> loop. The guardian takes 10 readings, one each second, and raises an alarm when it is hot. This is what <code>setInterval</code> did on their page.</p>
+ <div class="blkhead"><span class="tag k-teach">1:55 · 25 min</span><h2>Level 4: رصد watches all night</h2><span class="ar" lang="ar">for loops</span></div>
+ <p class="goal"><b>Goal:</b> repeat with a <code>for</code> loop. رصد takes 10 readings, one each second, and raises an alarm when it is hot. This is what <code>setInterval</code> did on their page.</p>
  <div class="grid">
   <div>
    <h3>Explain with a body game (5 min): the human loop</h3>
@@ -371,7 +371,7 @@ for i in range(10):
  <p class="goal"><b>Goal:</b> put everything together. Each team picks Mission A or B. Captains help but the weaker teammate drives.</p>
  <div class="grid">
   <div class="play">
-   <h3>Mission A: Guardian Monitor v1 (up to 6 pts)</h3>
+   <h3>Mission A: رصد Monitor v1 (up to 6 pts)</h3>
    <p>Build a program that:</p>
    <ul>
     <li>asks for the room name (+1)</li>
@@ -383,7 +383,7 @@ for i in range(10):
   </div>
   <div class="play">
    <h3>Mission B: Code breaker (up to 6 pts)</h3>
-   <p>The room has a secret door code from 1 to 50. The player guesses; the guardian says bigger or smaller. Fewer tries, more glory. It needs one new word, <code>while</code>: "keep going until". Show it in 2 minutes, then give them this with blanks.</p>
+   <p>The room has a secret door code from 1 to 50. The player guesses; رصد says bigger or smaller. Fewer tries, more glory. It needs one new word, <code>while</code>: "keep going until". Show it in 2 minutes, then give them this with blanks.</p>
    <div class="code"><button>Copy</button><pre>import random
 
 code = random.randint(1, 50)
@@ -417,7 +417,7 @@ print("Door opened in", ____, "tries")</pre></div>
    <div class="say"><span class="note">Say:</span><span class="ar" lang="ar">المرة الجاية، بايثون هيبعت القراءات لصفحة رصد اللي عملتوها، وهنشوفها بتتغير لوحدها.</span></div>
   </div>
   <div class="play">
-   <h3>Optional homework: the guardian's report</h3>
+   <h3>Optional homework: the رصد report</h3>
    <p>A program that takes 5 random readings, prints each one, then prints the average and the highest. Bonus: ask the user for the room name and put it in the report.</p>
    <p class="note">The average is new: add each reading to <code>total</code> inside the loop, then divide by 5 after it. Give that as a hint only to those who ask.</p>
   </div>
@@ -438,7 +438,7 @@ print("Door opened in", ____, "tries")</pre></div>
   <div>
    <h3>Ahead of schedule</h3>
    <ul>
-    <li>Fast pairs: make the guardian print a bar for each reading, <code>print("#" * temp)</code>, a text chart.</li>
+    <li>Fast pairs: make رصد print a bar for each reading, <code>print("#" * temp)</code>, a text chart.</li>
     <li>Turn Mission B into two-player: one types the code with <code>int(input())</code>, the other guesses.</li>
    </ul>
   </div>
@@ -467,12 +467,12 @@ print("Door opened in", ____, "tries")</pre></div>
   <div class="teams" id="teams"></div>
   <div style="margin-top:14px"><button class="ghost" id="clearScores">Reset scores</button></div>
   <div class="badges">
-   <span>Bug Hunter: first suspect found</span><span>Translator: most translator race wins</span><span>Guardian: best Mission A</span><span>Code Breaker: fewest tries in Mission B</span><span>Best Navigator: helped the most</span>
+   <span>Bug Hunter: first suspect found</span><span>Translator: most translator race wins</span><span>Monitor: best Mission A</span><span>Code Breaker: fewest tries in Mission B</span><span>Best Navigator: helped the most</span>
   </div>
  </div>
 </section>
 
-<footer><div class="wrap">Plan for Saturday 26 December 2026, Rakaez Room Guardian course, ages 12 to 15. Times assume a 3-hour session starting at 0:00.</div></footer>
+<footer><div class="wrap">Plan for Saturday 26 December 2026, Rakaez رصد course, ages 12 to 15. Times assume a 3-hour session starting at 0:00.</div></footer>
 
 <script>
 {

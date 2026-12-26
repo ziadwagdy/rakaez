@@ -348,13 +348,32 @@ for i in range(10):
         print("   ALARM! Too hot")
     time.sleep(1)</pre></div>
    <p class="note"><code>range(10)</code> counts 0 to 9, which is why we print <code>i + 1</code>. Expect the question.</p>
+   <h3>Live demo 2, whole class (5 min): count the alarms and the highest</h3>
+   <p>Ask first: how could رصد tell us at the end how many alarms there were? Let them guess, then build it together. Two new boxes are made <b>before</b> the loop so they don't reset each round. Inside the loop they grow. The results are printed <b>after</b> the loop, with no indentation, so they print once.</p>
+   <div class="code"><button>Copy</button><pre>import random, time
+
+alarms = 0
+highest = 0
+for i in range(10):
+    temp = random.randint(18, 40)
+    print("Reading", i + 1, ":", temp)
+    if temp &gt; 35:
+        print("   ALARM! Too hot")
+        alarms = alarms + 1
+    if temp &gt; highest:
+        highest = temp
+    time.sleep(1)
+
+print("Alarms tonight:", alarms)
+print("Highest reading:", highest)</pre></div>
+   <p class="note">Then ask: what happens if <code>alarms = 0</code> moves inside the loop? Try it live. Mission A needs exactly this code, so make sure every pair has it running.</p>
   </div>
   <div class="play">
    <h3>Challenge levels</h3>
    <div class="levels">
     <div class="lv"><b>L1 · 1 pt</b><span>Run it. Change it to 20 readings.</span></div>
-    <div class="lv"><b>L2 · 2 pts</b><span>Count the alarms: <code>alarms = 0</code> before the loop, <code>alarms = alarms + 1</code> inside the if, print the total at the end.</span></div>
-    <div class="lv"><b>L3 · 3 pts</b><span>Also find the highest reading of the night and print it at the end.</span></div>
+    <div class="lv"><b>L2 · 2 pts</b><span>Also count the cold readings (below 20) and print that count at the end.</span></div>
+    <div class="lv"><b>L3 · 3 pts</b><span>Also find the lowest reading of the night. Hint: start with <code>lowest = 100</code>.</span></div>
    </div>
    <div class="warn"><h3>Watch for</h3><ul><li>Putting <code>alarms = 0</code> inside the loop, so it resets every time. Great teaching moment: ask them why the count is always 0 or 1.</li><li>The final print indented inside the loop, so it prints 10 times.</li></ul></div>
   </div>
@@ -369,6 +388,7 @@ for i in range(10):
 <section class="blk" id="b9">
  <div class="blkhead"><span class="tag k-boss">2:28 · 24 min</span><h2>Boss mission: teams choose one</h2></div>
  <p class="goal"><b>Goal:</b> put everything together. Each team picks Mission A or B. Captains help but the weaker teammate drives.</p>
+ <div class="say"><span class="note">Tell the teams:</span> You can copy and reuse your own code from the earlier levels. Mission A is the room name from Level 1 plus the alarm and highest code from Level 4, with one more step at the end.<span class="ar" lang="ar">مسموح تنسخوا الكود بتاعكم من المستويات اللي فاتت وتبنوا عليه.</span></div>
  <div class="grid">
   <div class="play">
    <h3>Mission A: رصد Monitor v1 (up to 6 pts)</h3>
@@ -379,6 +399,11 @@ for i in range(10):
     <li>prints an alarm for hot readings and counts them (+2)</li>
     <li>at the end prints the highest reading and a final verdict: "Safe night" if 2 alarms or fewer, otherwise "Check the room" (+2)</li>
    </ul>
+   <p>Hint for the verdict: it is an <code>if</code> <b>after</b> the loop ends, not indented inside it, so it runs once at the end.</p>
+   <div class="code"><button>Copy</button><pre>if alarms &lt;= 2:
+    print("Safe night")
+else:
+    print("Check the room")</pre></div>
    <p class="note">Everything here was taught today. This is the mission for teams that want a sure win.</p>
   </div>
   <div class="play">

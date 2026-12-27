@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>رصد — واجب الأسبوع: نكمل رصد ونبدأ Python</title>
+<meta name="claude:search" content="صفحة واجب لطلاب كورس رصد: إصلاح تحديث القراءات في لوحة JavaScript، وملخص أول حصة Python عن المتغيرات والتسمية وprint وstr والدمج، وتمارين وتحدٍّ عن input. Arabic homework page for a teen coding course.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><link rel="stylesheet" href="assets/refresh.css">
+<style>
+body[data-theme="py"] {--accent:#2b5699; --tint:#e8effa;}
+body[data-theme="py"] .page-header {border-bottom-color:#f2c94c;}
+body[data-theme="py"] .page-header::after {color:#f2c94c;}
+.part-head {margin:44px 0 8px; padding:22px 26px; border-radius:18px; background:var(--accent); color:#fff;}
+.part-head span {font-size:12px; font-weight:700; color:#fff; opacity:.85;}
+.part-head h2 {margin:2px 0 4px; font-size:24px; line-height:1.6; font-weight:900; color:#fff;}
+.part-head p {margin:0; font-size:13px; color:#fff; opacity:.9;}
+.out pre, .out pre[class*="language-"] {background:#11131c !important;}
+.out code {color:#b8f0c8 !important;}
+.task-card[data-kind="practice"] h2::before {background:var(--accent);}
+</style></head><body data-theme="py"><div class="top-notice">افتح هذه الصفحة على الكمبيوتر أو اللابتوب، وليس على الجوال</div><div class="top-bar"><a href="index.html">صفحة الكورس</a><a href="homework-refresh-w3.html">الجزء 3 — JavaScript</a><span>رصد · واجب الأسبوع</span></div><main class="container"><div class="page-header" data-mark="PY"><p>العمل فردي: كل طالب يكتب الكود ويشغّله ويسلّمه بنفسه.</p><h1>واجب الأسبوع: نكمل رصد ونبدأ Python</h1><p class="sub">بعد حصة السبت 26 ديسمبر 2026</p></div>
+<section class="task-card" data-kind="review"><h2>ماذا في هذه الصفحة؟</h2><p>في حصة السبت راجعنا مشاكل JavaScript في رصد، وبدأنا لغة جديدة: Python. هذه الصفحة فيها كل ما تحتاجه، بالترتيب:</p>
+<table><tr><th>الجزء</th><th>ماذا نفعل؟</th></tr>
+<tr><td>1</td><td>سطر واحد ناقص وتعمل صفحة رصد 100% (JavaScript).</td></tr>
+<tr><td>2</td><td>نراجع ما تعلمناه في أول حصة Python.</td></tr>
+<tr><td>3</td><td>تمرينان قصيران في Python، وتحدي «رصد بيتكلم» تصنع فيه شخصية رصد بنفسك.</td></tr></table>
+<p>كل الكود في هذه الصفحة جُرّب وشُغّل قبل نشره.</p></section><div class="part-head"><span>الجزء 1</span><h2>نكمل رصد: القراءات يجب أن تتغير وحدها</h2><p>JavaScript · نكمل الجزء الثالث</p></div><section class="task-card" data-kind="review"><h2>أنت على بعد خطوة واحدة</h2><p>هذا ما أنجزته في رصد حتى الآن:</p>
+<table><tr><th>ماذا فعلت؟</th><th>باللغة</th></tr>
+<tr><td>بنيت صفحة رصد والبطاقات الأربع</td><td>HTML</td></tr>
+<tr><td>صممت شكلها وألوانها</td><td>CSS</td></tr>
+<tr><td>كتبت دالة القراءات والتنبيه</td><td>JavaScript</td></tr></table>
+<p>باقي سطر واحد فقط وتعمل صفحتك 100%: السطر الذي يجعل القراءات تتغير وحدها كل 3 ثوانٍ.</p></section><section class="task-card" data-kind="default"><h2>أكمل السطر الناقص</h2><p>هذا هو ملف script.js كاملًا. كل شيء جاهز ما عدا السطر الأخير: فيه فراغان مكان الخطوط. اكتب الكلمة الناقصة والرقم الناقص.</p>
+<div class="code-wrap"><div class="code-label"><span>script.js — املأ الفراغين في آخر سطر</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-javascript"><code class="language-javascript">const temp = document.getElementById("temp");
+const humidity = document.getElementById("humidity");
+const water = document.getElementById("water");
+const distance = document.getElementById("distance");
+const tempCard = document.getElementById("temp-card");
+const waterCard = document.getElementById("water-card");
+const status = document.getElementById("status");
+
+function updateReadings() {
+  let temperature = Math.random() * 20 + 20;
+  let humidityValue = Math.random() * 100;
+  let waterLevel = Math.random() * 100;
+  let distanceValue = Math.random() * 200;
+
+  temp.textContent = temperature + " °C";
+  humidity.textContent = humidityValue + " %";
+  water.textContent = waterLevel + " %";
+  distance.textContent = distanceValue + " cm";
+
+  let alert = false;
+
+  if (temperature &gt; 30) {
+    tempCard.style.backgroundColor = "#f85149";
+    alert = true;
+  } else {
+    tempCard.style.backgroundColor = "#161b22";
+  }
+
+  if (waterLevel &gt; 70) {
+    waterCard.style.backgroundColor = "#f85149";
+    alert = true;
+  } else {
+    waterCard.style.backgroundColor = "#161b22";
+  }
+
+  if (alert) {
+    status.textContent = "تنبيه";
+  } else {
+    status.textContent = "الغرفة آمنة";
+  }
+
+  console.log(temperature);
+}
+
+updateReadings();
+____________(updateReadings, ____);</code></pre></div>
+<p>تلميح: الكلمة الناقصة هي الدالة التي تكرر دالة أخرى كل فترة، وتعلمناها في JavaScript. والرقم بالمللي ثانية: الثانية الواحدة = 1000.</p>
+<p>تذكير: <code>Math.random()</code> يعطي رقمًا عشوائيًا من 0 إلى أقل من 1، لذلك <code>Math.random() * 20 + 20</code> تعطي حرارة من 20 إلى أقل من 40. الأرقام العشرية الطويلة طبيعية.</p>
+<p>ملف index.html يجب أن يحتوي على سطر script قبل إغلاق body، هكذا:</p>
+<div class="code-wrap"><div class="code-label"><span>index.html — الملف كاملًا</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-html"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;رصد&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;رصد&lt;/h1&gt;
+  &lt;div class="cards"&gt;
+    &lt;div class="card" id="temp-card"&gt;
+      &lt;h2&gt;الحرارة&lt;/h2&gt;
+      &lt;p class="value" id="temp"&gt;-- °C&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="card" id="humidity-card"&gt;
+      &lt;h2&gt;الرطوبة&lt;/h2&gt;
+      &lt;p class="value" id="humidity"&gt;-- %&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="card" id="water-card"&gt;
+      &lt;h2&gt;مستوى الماء&lt;/h2&gt;
+      &lt;p class="value" id="water"&gt;-- %&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="card" id="distance-card"&gt;
+      &lt;h2&gt;المسافة&lt;/h2&gt;
+      &lt;p class="value" id="distance"&gt;-- cm&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p id="status"&gt;بانتظار القراءات&lt;/p&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></section><section class="task-card" data-kind="default"><h2>إذا لم تتغير الأرقام</h2><p>اضغط F12 في المتصفح واختر Console، ثم ابحث عن مشكلتك هنا:</p>
+<table><tr><th>ماذا ترى؟</th><th>الحل</th></tr>
+<tr><td>لا شيء يتغير، ولا شيء في Console</td><td>أضف <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> قبل <code>&lt;/body&gt;</code></td></tr>
+<tr><td>الأرقام نفسها دائمًا</td><td>استخدم <code>Math.random()</code> بدل رقم ثابت مثل <code>25</code></td></tr>
+<tr><td>خطأ أحمر: <code>... is not defined</code></td><td>اكتب اسم الدالة نفسه في كل مكان: <code>updateReadings</code></td></tr>
+<tr><td>الأرقام تتغير فقط عند إعادة التحميل</td><td>السطر الأخير ناقص أو فيه خطأ. راجع الفراغين</td></tr></table></section><section class="task-card" data-kind="review"><h2>تحقّق بنفسك</h2><label class="check"><input type="checkbox"> تتغير الأرقام وحدها كل 3 ثوانٍ دون إعادة تحميل.</label>
+<label class="check"><input type="checkbox"> إذا زادت الحرارة عن 30 أو الماء عن 70 تصبح البطاقة حمراء ويظهر «تنبيه».</label>
+<label class="check"><input type="checkbox"> لا يوجد خطأ أحمر في Console.</label></section><div class="part-head"><span>الجزء 2</span><h2>ملخص أول حصة Python</h2><p>ماذا تعلمنا يوم السبت؟</p></div><section class="task-card" data-kind="default"><h2>ما هي لغة البرمجة؟</h2><p>الكمبيوتر سريع جدًا، لكنه لا يفهم كلامنا العادي، ولا يخمّن ما نريد. لغة البرمجة هي طريقة نكتب بها أوامر واضحة، بترتيب محدد، والكمبيوتر ينفذها حرفيًا.</p>
+<p>تخيّل أنك تشرح لصديق طريق بيتك خطوة خطوة. لو نسيت خطوة، أو قلت «يمين» بدل «يسار»، سيضيع. الكمبيوتر مثله تمامًا: ينفذ ما كتبته أنت، لا ما كنت تقصده.</p>
+<p>JavaScript لغة تعمل داخل المتصفح، واستخدمناها لنحرّك لوحة رصد. Python لغة ثانية، سنستخدمها لنكتب «عقل» رصد: الذي يقرأ القراءات ويقرر.</p></section><section class="task-card" data-kind="default"><h2>ما هي Python؟ وماذا يعني «تشغيل البرنامج»؟</h2><p>Python لغة برمجة كلماتها قريبة من الإنجليزية، لذلك يسهل قراءتها. تُستخدم في الذكاء الاصطناعي، والمواقع، والروبوتات. ونسخة صغيرة منها اسمها MicroPython تعمل على لوحة Raspberry Pi Pico التي سنوصل بها الحساسات الحقيقية لاحقًا.</p>
+<p>عندما نشغّل برنامج Python، يقرأ برنامج اسمه المفسّر (interpreter) الملف من أول سطر إلى آخر سطر، وينفذ كل سطر بالترتيب. إذا وجد خطأ في سطر، يتوقف ويخبرك برقم السطر.</p>
+<h3>التشغيل في VS Code</h3>
+<table><tr><th>الخطوة</th><th>ماذا تفعل؟</th></tr>
+<tr><td>1</td><td>أنشئ ملفًا ينتهي بـ <code>.py</code>، مثل <code>rasd.py</code></td></tr>
+<tr><td>2</td><td>اكتب الكود واحفظ الملف (Ctrl + S)</td></tr>
+<tr><td>3</td><td>اضغط زر التشغيل (المثلث) أعلى الشاشة، أو اكتب في Terminal: <code>python rasd.py</code> (على Mac: <code>python3 rasd.py</code>)</td></tr>
+<tr><td>4</td><td>النتيجة تظهر في Terminal أسفل الشاشة</td></tr></table></section><section class="task-card" data-kind="default"><h2>المتغير والقيمة</h2><p>المتغير صندوق له اسم، نضع فيه قيمة لنستخدمها لاحقًا.</p>
+<div class="code-wrap"><div class="code-label"><span>مثال</span></div><pre class="language-python"><code class="language-python">temp = 20</code></pre></div>
+<p>معناها: ضع القيمة 20 في صندوق اسمه <code>temp</code>. علامة <code>=</code> هنا تعني «خزّن»، وليست «يساوي» كما في الرياضيات.</p>
+<table><tr><th>القيمة</th><th>نوعها</th></tr>
+<tr><td><code>20</code></td><td>رقم: نستطيع أن نجمعه ونطرحه</td></tr>
+<tr><td><code>"20"</code></td><td>نص (string): لأنه بين علامتي تنصيص، فهو مجرد كتابة</td></tr></table></section><section class="task-card" data-kind="default"><h2>تسمية المتغيرات</h2><p>الاسم الجيد يشرح ما في الصندوق. في Python نكتب الكلمات صغيرة ونفصل بينها بشرطة سفلية <code>_</code>، مثل <code>water_level</code>.</p>
+<table><tr><th>الاسم</th><th>هل يصلح؟</th><th>لماذا؟</th></tr>
+<tr><td><code>water_level</code></td><td>صحيح</td><td>كلمتان بينهما شرطة سفلية</td></tr>
+<tr><td><code>water level</code></td><td>خطأ</td><td>المسافة ممنوعة في الاسم. Python تعطي SyntaxError</td></tr>
+<tr><td><code>2temp</code></td><td>خطأ</td><td>الاسم لا يبدأ برقم</td></tr>
+<tr><td><code>water-level</code></td><td>خطأ</td><td>الشرطة <code>-</code> تعني «ناقص» في Python</td></tr>
+<tr><td><code>Temp</code> و<code>temp</code></td><td>انتبه</td><td>اسمان مختلفان. الحرف الكبير يغيّر الاسم</td></tr>
+<tr><td><code>x</code></td><td>يعمل، لكنه غير واضح</td><td>لا أحد يعرف ماذا يحتوي. اكتب <code>distance</code> مثلًا</td></tr></table></section><section class="task-card" data-kind="default"><h2>الطباعة: print</h2><p><code>print</code> تعرض أي شيء في Terminal. نستطيع أن نطبع أكثر من شيء في سطر واحد إذا فصلنا بينها بفاصلة <code>,</code>، وPython تضع مسافة بينها وحدها.</p>
+<div class="code-wrap"><div class="code-label"><span>مثال</span></div><pre class="language-python"><code class="language-python">temp = 20
+print("Temperature:", temp)
+print("Temperature: " + str(temp))
+print("Temperature:" + str(temp))</code></pre></div>
+<div class="code-wrap out"><div class="code-label"><span>النتيجة</span></div><pre class="language-none"><code class="language-none">Temperature: 20
+Temperature: 20
+Temperature:20</code></pre></div>
+<p>لاحظ السطر الأخير: مع <code>+</code> لا توجد مسافة إلا إذا كتبتها أنت داخل النص.</p></section><section class="task-card" data-kind="default"><h2>دمج النص والأرقام (concatenation) و str()</h2><p>علامة <code>+</code> بين نصين تلصقهما معًا. لكن Python لا تلصق نصًا برقم مباشرة. جرّب هذا الكود:</p>
+<div class="code-wrap"><div class="code-label"><span>جرّب ولاحظ الخطأ</span></div><pre class="language-python"><code class="language-python">temp = 20
+print("Temperature: " + temp)</code></pre></div>
+<div class="code-wrap out"><div class="code-label"><span>آخر سطر في الخطأ</span></div><pre class="language-none"><code class="language-none">TypeError: can only concatenate str (not "int") to str</code></pre></div>
+<p>معنى الخطأ: «أستطيع أن ألصق نصًا بنص فقط، وأنت أعطيتني رقمًا». الحل أن نحوّل الرقم إلى نص بـ <code>str()</code>:</p>
+<div class="code-wrap"><div class="code-label"><span>الإصلاح</span></div><pre class="language-python"><code class="language-python">temp = 20
+print("Temperature: " + str(temp))</code></pre></div>
+<table><tr><th>الكود</th><th>معناه</th></tr>
+<tr><td><code>str(temp)</code></td><td>حوّل الرقم إلى نص حتى نلصقه</td></tr>
+<tr><td><code>"\n"</code></td><td>انزل سطرًا جديدًا داخل النص</td></tr>
+<tr><td><code>message += "..."</code></td><td>أضف نصًا في آخر الرسالة الموجودة. مثل <code>message = message + "..."</code></td></tr></table></section><section class="task-card" data-kind="default"><h2>كود الحصة كاملًا</h2><p>هذا الكود الذي كتبناه معًا. شغّله مرة أخرى في VS Code، واقرأ النتيجة سطرًا بسطر:</p>
+<div class="code-wrap"><div class="code-label"><span>rasd.py</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-python"><code class="language-python">temp = 20
+water_level = 145
+humidity = 75
+distance = 15
+
+message = "Temperature: " + str(temp) + " is low\n Water level is: " + str(water_level)
+message += " Humidity level is " + str(humidity) + " %"
+print(message, distance)</code></pre></div>
+<div class="code-wrap out"><div class="code-label"><span>النتيجة</span></div><pre class="language-none"><code class="language-none">Temperature: 20 is low
+ Water level is: 145 Humidity level is 75 % 15</code></pre></div>
+<p>سؤال للتفكير: لماذا يبدأ السطر الثاني في النتيجة بمسافة صغيرة قبل Water؟ انظر جيدًا إلى ما بعد <code>\n</code> في الكود.</p></section><section class="task-card" data-kind="default"><h2>نسخة أفضل من كود الحصة</h2><p>كود الحصة يعمل بلا أخطاء، لكن شكل النتيجة فيه 3 أشياء يمكن أن نحسّنها:</p>
+<table><tr><th>ماذا لاحظنا؟</th><th>السبب</th><th>الإصلاح</th></tr>
+<tr><td>السطر الثاني يبدأ بمسافة صغيرة</td><td>كتبنا مسافة بعد <code>\n</code>، فـ Python طبعتها في أول السطر الجديد</td><td>نكتب <code>\nWater</code> بدون مسافة</td></tr>
+<tr><td>الرطوبة على نفس سطر مستوى الماء</td><td>لم نضع <code>\n</code> قبل الرطوبة</td><td>نبدأ نص الرطوبة بـ <code>\n</code></td></tr>
+<tr><td>رقم 15 وحده في الآخر، بدون عنوان</td><td>طبعنا <code>distance</code> بالفاصلة بعد الرسالة، بدون كلمة تشرح ما هو</td><td>نضيف سطرًا للمسافة بـ <code>+=</code> ومعه الوحدة cm</td></tr></table>
+<div class="code-wrap"><div class="code-label"><span>rasd.py — النسخة الأفضل</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-python"><code class="language-python">temp = 20
+water_level = 145
+humidity = 75
+distance = 15
+
+message = "Temperature: " + str(temp) + " is low\nWater level is: " + str(water_level)
+message += "\nHumidity level is " + str(humidity) + " %"
+message += "\nDistance is " + str(distance) + " cm"
+print(message)</code></pre></div>
+<div class="code-wrap out"><div class="code-label"><span>النتيجة</span></div><pre class="language-none"><code class="language-none">Temperature: 20 is low
+Water level is: 145
+Humidity level is 75 %
+Distance is 15 cm</code></pre></div>
+<p>انتبه لشيء آخر: كلمة «is low» مكتوبة ثابتة داخل النص، فستظهر حتى لو كانت الحرارة 40. جرّب أن تغيّر <code>temp</code> إلى 40 وشغّل. في الحصة القادمة نتعلم if و else، فيقرر رصد وحده هل الحرارة منخفضة أم مرتفعة.</p></section><section class="task-card" data-kind="default"><h2>شاهد واسمع لتفهم أكثر</h2><p>ثلاثة فيديوهات قصيرة بالعربي، مجموعها حوالي 21 دقيقة. شاهدها بهذا الترتيب:</p>
+<table><tr><th>الفيديو</th><th>المدة</th><th>عن ماذا؟</th></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=9ndH9Qo05F4" target="_blank" rel="noopener">ما هي البرمجة؟ (OctuCode)</a></td><td>4 دقائق</td><td>شرح قصير بالرسوم التوضيحية: ما معنى أن نكتب كودًا للكمبيوتر</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=xiMHoMVWdI4" target="_blank" rel="noopener">أول برنامج Python (Elzero #003)</a></td><td>9 دقائق</td><td>أول برنامج بـ print في VS Code، مثل ما فعلنا في الحصة</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=hQnZxqp3Q0Y" target="_blank" rel="noopener">المتغيرات (Elzero #007)</a></td><td>8 دقائق</td><td>المتغيرات وقواعد تسميتها، وخطأ NameError</td></tr></table>
+<p>في فيديو المتغيرات سترى اسمًا مثل myVariable. هو يعمل في Python، لكننا في رصد نكتب الأسماء بالشكل water_level.</p></section><div class="part-head"><span>الجزء 3</span><h2>واجب Python لهذا الأسبوع</h2><p>نطبّق ما تعلمناه على رصد</p></div><section class="task-card" data-kind="default"><h2>قبل أن تبدأ</h2><p>أنشئ مجلدًا جديدًا اسمه rasd-python، وافتحه في VS Code. اكتب كل جزء في ملف خاص به: report.py، predict.py، talk.py. اكتب الكود بيدك بدل نسخه؛ الكتابة تثبّت ما تعلمته.</p></section><section class="task-card" data-kind="practice"><h2>تمرين 1 — تقرير رصد</h2><p>أنشئ 5 متغيرات: اسم الغرفة (نص)، والحرارة، والرطوبة، ومستوى الماء، والمسافة (أرقام). اختر أنت القيم. ثم اطبع تقريرًا مثل هذا، باستخدام <code>+</code> و<code>str()</code>، وفي السطر الأخير استخدم الفواصل:</p>
+<div class="code-wrap out"><div class="code-label"><span>مثال للنتيجة (أرقامك ستكون مختلفة)</span></div><pre class="language-none"><code class="language-none">Rasd report for: Lab
+Temperature: 24 C
+Humidity: 60 %
+Water level: 35 %
+Distance: 80 cm
+Readings: 24 60 35 80</code></pre></div></section><section class="task-card" data-kind="practice"><h2>تمرين 2 — توقّع قبل أن تشغّل</h2><p>اقرأ الكود، واكتب في ورقة ماذا سيطبع كل سطر. بعدها شغّله وقارن. انتبه جيدًا للسطرين الأخيرين.</p>
+<div class="code-wrap"><div class="code-label"><span>predict.py</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-python"><code class="language-python">water_level = 145
+print("Water:", water_level)
+print("Water:" + str(water_level))
+print("Water", water_level, "cm")
+print(water_level + 5)
+print(str(water_level) + "5")</code></pre></div>
+<label for="predict-notes">توقعاتي، وأين اختلفت النتيجة؟ ولماذا؟</label><textarea id="predict-notes" rows="3"></textarea></section><section class="task-card" data-kind="bonus"><h2>تحدي الأسبوع — رصد بيتكلم</h2><p>حتى الآن رصد يطبع فقط. هذا الأسبوع نجعله يسأل المستخدم ويرد عليه باسمه. فيه شيء جديد اسمه <code>input()</code>: يجعل البرنامج يتوقف وينتظر أن تكتب شيئًا في Terminal ثم تضغط Enter.</p>
+<h3>الخطوة 1: شغّل هذا الكود</h3>
+<div class="code-wrap"><div class="code-label"><span>talk.py</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-python"><code class="language-python">name = input("What is your name? ")
+temp = input("Room temperature now? ")
+
+print("Assalamu alaikum ya " + name + "!")
+print("El 7arara 3andak " + temp + ". Rasd saved it.")</code></pre></div>
+<div class="code-wrap out"><div class="code-label"><span>مثال: كتبت Yamen ثم 30</span></div><pre class="language-none"><code class="language-none">What is your name? Yamen
+Room temperature now? 30
+Assalamu alaikum ya Yamen!
+El 7arara 3andak 30. Rasd saved it.</code></pre></div>
+<p>لاحظ: لم نحتج <code>str()</code> هنا، لأن <code>input()</code> تعطيك نصًا دائمًا، حتى لو كتبت رقمًا.</p>
+<h3>الخطوة 2: اجعله رصدك أنت</h3>
+<p>أنت من يحدد شخصية رصد: رسمي، أو بلهجتك، أو بروح دعابة محترمة. غيّر ردوده، أو اجعله يسأل سؤالًا ثالثًا ويرد عليه، أو يعطي نصيحة حسب الحرارة. مثال لسطر إضافي:</p>
+<div class="code-wrap"><div class="code-label"><span>سطر إضافي في آخر talk.py</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-python"><code class="language-python">print("Rasd says: " + name + ", don't forget to drink water.")</code></pre></div>
+<p>اكتب الكلام العربي بحروف إنجليزية وأرقام (مثل 7arara و3andak)، لأن الحروف العربية قد تظهر مقلوبة في Terminal.</p>
+<h3>خطوة إضافية (اختياري)</h3>
+<p>أتريد أن يقول رصد كم ستكون الحرارة بعد ساعة إذا زادت 5 درجات؟ جرّب <code>temp + 5</code> وستظهر رسالة خطأ. السبب أن <code>temp</code> نص. ابحث عن الدالة التي تحوّل النص إلى رقم صحيح (اسمها يبدأ بحرف i)، وهي عكس <code>str()</code>.</p>
+<p>اعرض نسختك في الحصة القادمة، ونناقش الأفكار المختلفة.</p></section><section class="task-card" data-kind="default"><h2>التسليم</h2><p>موعد التسليم: <strong>الخميس 31 ديسمبر</strong>.</p>
+<p>ارفع مجلد rasd-python بصيغة ZIP في مجلدك الخاص على Google Drive، ومعه مشروع rasd-dashboard بعد إصلاح القراءات. إذا لم يعمل الرفع على Drive، أرسل ملف ZIP في مجموعة الكورس.</p>
+<a href="https://drive.google.com/drive/folders/1MqnjuumptJzHfxkyL98x_-1ri_2DnKHq?usp=sharing" target="_blank" rel="noopener">افتح مجلد واجبات رصد</a>
+<p>إذا علقت في أي تمرين، اكتب سؤالك في المجموعة. السؤال جزء من التعلم.</p></section><section class="task-card" data-kind="default"><h2>ماذا بعد؟</h2><p>في الحصة القادمة نكمل Python: نجعل رصد يقرر بنفسه باستخدام if و else، ونصنع قراءات عشوائية كما فعلنا في JavaScript، ونكرر القراءة باستخدام الحلقات.</p></section>
+<nav><a href="homework-refresh-w3.html">→ الجزء 3 — JavaScript</a><a href="index.html">صفحة الكورس ←</a></nav></main><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script><script>function copyCode(btn) { const text = btn.closest(".code-wrap").querySelector("code").textContent; navigator.clipboard.writeText(text).then(function() { btn.textContent="تم النسخ"; setTimeout(function(){btn.textContent="نسخ";},2000); }).catch(function(){btn.textContent="حدّد الكود وانسخه يدويًا";}); }</script></body></html>

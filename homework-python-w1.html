@@ -197,7 +197,13 @@ print("Water:" + str(water_level))
 print("Water", water_level, "cm")
 print(water_level + 5)
 print(str(water_level) + "5")</code></pre></div>
-<label for="predict-notes">توقعاتي، وأين اختلفت النتيجة؟ ولماذا؟</label><textarea id="predict-notes" rows="3"></textarea></section><section class="task-card" data-kind="bonus"><h2>تحدي الأسبوع — رصد بيتكلم</h2><p>حتى الآن رصد يطبع فقط. هذا الأسبوع نجعله يسأل المستخدم ويرد عليه باسمه. فيه شيء جديد اسمه <code>input()</code>: يجعل البرنامج يتوقف وينتظر أن تكتب شيئًا في Terminal ثم تضغط Enter.</p>
+<p>كيف تسلّم توقعاتك؟ اكتبها داخل ملف predict.py نفسه، تحت الكود، كتعليقات تبدأ بعلامة <code>#</code>. Python تتجاهل أي سطر يبدأ بـ <code>#</code>، فالملف يعمل كما هو. لكل سطر اكتب: ماذا توقعت، وماذا ظهر، ولماذا. مثال على سطر غير موجود في التمرين:</p>
+<div class="code-wrap"><div class="code-label"><span>مثال على طريقة كتابة التوقع</span></div><pre class="language-python"><code class="language-python">print("Rasd" + "2")
+
+# My guess: Rasd 2
+# Result: Rasd2
+# Why: + joins text without adding a space</code></pre></div>
+<p>ثم ارفع predict.py مع باقي ملفاتك في مجلدك على Drive.</p></section><section class="task-card" data-kind="bonus"><h2>تحدي الأسبوع — رصد بيتكلم</h2><p>حتى الآن رصد يطبع فقط. هذا الأسبوع نجعله يسأل المستخدم ويرد عليه باسمه. فيه شيء جديد اسمه <code>input()</code>: يجعل البرنامج يتوقف وينتظر أن تكتب شيئًا في Terminal ثم تضغط Enter.</p>
 <h3>الخطوة 1: شغّل هذا الكود</h3>
 <div class="code-wrap"><div class="code-label"><span>talk.py</span><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div><pre class="language-python"><code class="language-python">name = input("What is your name? ")
 temp = input("Room temperature now? ")
@@ -216,7 +222,7 @@ El 7arara 3andak 30. Rasd saved it.</code></pre></div>
 <h3>خطوة إضافية (اختياري)</h3>
 <p>أتريد أن يقول رصد كم ستكون الحرارة بعد ساعة إذا زادت 5 درجات؟ جرّب <code>temp + 5</code> وستظهر رسالة خطأ. السبب أن <code>temp</code> نص. ابحث عن الدالة التي تحوّل النص إلى رقم صحيح (اسمها يبدأ بحرف i)، وهي عكس <code>str()</code>.</p>
 <p>اعرض نسختك في الحصة القادمة، ونناقش الأفكار المختلفة.</p></section><section class="task-card" data-kind="default"><h2>التسليم</h2><p>موعد التسليم: <strong>الخميس 31 ديسمبر</strong>.</p>
-<p>ارفع مجلد rasd-python بصيغة ZIP في مجلدك الخاص على Google Drive، ومعه مشروع rasd-dashboard بعد إصلاح القراءات. إذا لم يعمل الرفع على Drive، أرسل ملف ZIP في مجموعة الكورس.</p>
+<p>ارفع مجلد rasd-python بصيغة ZIP في مجلدك الخاص على Google Drive، ومعه مشروع rasd-dashboard بعد إصلاح القراءات. إذا لم يعمل الرفع على Drive، أرسل ملف ZIP في مجموعة الكورس، وليس في رسالة خاصة.</p>
 <a href="https://drive.google.com/drive/folders/1MqnjuumptJzHfxkyL98x_-1ri_2DnKHq?usp=sharing" target="_blank" rel="noopener">افتح مجلد واجبات رصد</a>
 <p>إذا علقت في أي تمرين، اكتب سؤالك في المجموعة. السؤال جزء من التعلم.</p></section><section class="task-card" data-kind="default"><h2>ماذا بعد؟</h2><p>في الحصة القادمة نكمل Python: نجعل رصد يقرر بنفسه باستخدام if و else، ونصنع قراءات عشوائية كما فعلنا في JavaScript، ونكرر القراءة باستخدام الحلقات.</p></section>
 <nav><a href="homework-refresh-w3.html">→ الجزء 3 — JavaScript</a><a href="index.html">صفحة الكورس ←</a></nav></main><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script><script>function copyCode(btn) { const text = btn.closest(".code-wrap").querySelector("code").textContent; navigator.clipboard.writeText(text).then(function() { btn.textContent="تم النسخ"; setTimeout(function(){btn.textContent="نسخ";},2000); }).catch(function(){btn.textContent="حدّد الكود وانسخه يدويًا";}); }</script></body></html>
